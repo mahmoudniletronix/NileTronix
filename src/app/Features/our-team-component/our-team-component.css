@@ -1,0 +1,283 @@
+.our-team-container {
+  padding: 60px 0;
+  animation: var(--anim-fade-in);
+  background: #020617;
+  min-height: 100vh;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 80px;
+  padding: 0 5%;
+}
+
+.page-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: white;
+}
+
+.page-header .highlight {
+  color: #38bdf8;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.page-header .subtitle {
+  font-size: 1.25rem;
+  opacity: 0.7;
+  max-width: 600px;
+  margin: 15px auto 0;
+  color: #94a3b8;
+}
+
+/* 3D Scrolling Section - PERFORMANCE OPTIMIZED */
+.team-section {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  margin-bottom: 120px;
+  perspective: 1500px;
+  transform-style: preserve-3d; /* GPU optimization */
+}
+
+.scroll-container {
+  width: 100vw;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  will-change: transform;
+}
+
+/* Restoring the 3D Tilt with better performance */
+.left {
+  transform: translate3d(0, 0, 0) rotateX(5deg) rotateY(-5deg);
+}
+.right {
+  transform: translate3d(0, 0, 0) rotateX(-5deg) rotateY(5deg);
+}
+
+.scroll-track {
+  display: flex;
+  width: max-content;
+  gap: 40px;
+  padding: 30px 0;
+  will-change: transform;
+}
+
+/* Restoration of PopIn Animation */
+@keyframes popIn {
+  0% {
+    transform: translate3d(0, 50px, 0) scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: translate3d(0, -5px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* GPU Accelerated Continuous Scroll */
+@keyframes scrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - 20px), 0, 0);
+  }
+}
+
+@keyframes scrollRight {
+  from {
+    transform: translate3d(calc(-50% - 20px), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Premium Team Card - Dark Theme */
+.team-card {
+  width: 260px;
+  background: #0f172a;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+}
+
+.member-avatar {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #020617;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+  transition: all 0.5s ease;
+}
+
+.member-info {
+  text-align: center;
+  width: 100%;
+}
+
+.member-info h3 {
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.role {
+  font-size: 0.8rem;
+  color: #38bdf8;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: rgba(56, 189, 248, 0.1);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Smooth Hover Effects */
+.team-card:hover {
+  transform: translate3d(0, -15px, 0) scale(1.05);
+  box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.team-card:hover .member-avatar {
+  border-radius: 50%;
+  background: white;
+  color: #0ea5e9;
+  transform: rotate3d(0, 1, 0, 360deg);
+  box-shadow: 0 0 30px white;
+}
+
+/* Staggered delays Row 1 */
+.left .scroll-track .team-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.left .scroll-track .team-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.left .scroll-track .team-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.left .scroll-track .team-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.left .scroll-track .team-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.left .scroll-track .team-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+/* Staggered delays Row 2 */
+.right .scroll-track .team-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.right .scroll-track .team-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.right .scroll-track .team-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.right .scroll-track .team-card:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.right .scroll-track .team-child:nth-child(5) {
+  animation-delay: 0.7s;
+}
+.right .scroll-track .team-card:nth-child(6) {
+  animation-delay: 0.8s;
+}
+
+/* Infinite Scroll using Performance-friendly translate3d */
+.left .scroll-track {
+  animation: scrollLeft 45s linear infinite 2.5s;
+}
+.right .scroll-track {
+  animation: scrollRight 45s linear infinite 2.5s;
+}
+
+/* Join Team Banner */
+.join-team-banner {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 100px 5%;
+  border-radius: 40px;
+  text-align: center;
+  margin: 0 5%;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.join-content h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-weight: 900;
+}
+
+.join-content p {
+  font-size: 1.2rem;
+  margin-bottom: 45px;
+  opacity: 0.8;
+  color: #94a3b8;
+}
+
+.btn {
+  padding: 18px 45px;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #38bdf8;
+  color: #020617;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn-primary:hover {
+  transform: scale(1.1);
+  background: white;
+  color: #020617;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+}
+
+/* Mobile Adjustments - Non-3D for simplicity on phones */
+@media (max-width: 768px) {
+  .team-card {
+    width: 220px;
+  }
+  .member-avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .team-section {
+    perspective: none;
+  }
+  .left,
+  .right {
+    transform: none;
+  }
+}
